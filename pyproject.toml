@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "papers-agents"
+version = "1.0.0"
+description = "Industrial-grade academic literature crawling and OA PDF retrieval system"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Andy", email = "BZ20512004@mail.ustc.edu.cn"},
+]
+readme = "README.md"
+keywords = ["academic-literature", "open-access", "crawler", "pdf-downloader", "sci-hub", "research"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "lxml>=5.0.0",
+    "beautifulsoup4>=4.12.0",
+    "urllib3>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8",
+]
+export = [
+    "pandas>=2.0",
+    "openpyxl>=3.0",
+]
+
+[project.scripts]
+papers-agents = "src.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

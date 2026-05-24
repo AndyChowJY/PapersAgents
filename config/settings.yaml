@@ -1,0 +1,158 @@
+# PapersAgents 主配置文件
+# 命令行参数 > 环境变量 > YAML 配置
+
+# ---- 数据源配置 ----
+sources:
+  arxiv:
+    base_url: "https://export.arxiv.org/api/query"
+    rate_limit: 1.0
+    max_results_per_request: 100
+    max_retries: 3
+    min_interval: 1.0
+    timeout: 30
+    enabled: true
+
+  pubmed:
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    api_key_env: "NCBI_API_KEY"
+    rate_limit: 3.0
+    max_results_per_request: 100
+    max_retries: 3
+    min_interval: 0.35
+    timeout: 30
+    enabled: true
+
+  semantic_scholar:
+    base_url: "https://api.semanticscholar.org/graph/v1"
+    api_key_env: "S2_API_KEY"
+    rate_limit: 10.0
+    max_results_per_request: 1000
+    max_retries: 5
+    min_interval: 0.1
+    timeout: 30
+    enabled: true
+
+  openalex:
+    base_url: "https://api.openalex.org"
+    rate_limit: 10.0
+    max_results_per_request: 200
+    max_retries: 3
+    min_interval: 0.1
+    timeout: 30
+    enabled: true
+
+  crossref:
+    base_url: "https://api.crossref.org"
+    rate_limit: 50.0
+    max_results_per_request: 100
+    max_retries: 3
+    min_interval: 0.05
+    timeout: 20
+    enabled: true
+
+  doaj:
+    base_url: "https://doaj.org/api"
+    rate_limit: 3.0
+    max_results_per_request: 100
+    max_retries: 3
+    min_interval: 0.5
+    timeout: 30
+    enabled: true
+
+  europe_pmc:
+    base_url: "https://www.ebi.ac.uk/europepmc/webservices/rest"
+    rate_limit: 5.0
+    max_results_per_request: 100
+    max_retries: 3
+    min_interval: 0.2
+    timeout: 30
+    enabled: true
+
+  core:
+    base_url: "https://api.core.ac.uk/v3"
+    api_key_env: "CORE_API_KEY"
+    rate_limit: 2.0
+    max_results_per_request: 100
+    max_retries: 3
+    min_interval: 0.5
+    timeout: 30
+    enabled: true
+    daily_quota: 1000
+
+  unpaywall:
+    base_url: "https://api.unpaywall.org/v2"
+    rate_limit: 5.0
+    max_results_per_request: 1
+    max_retries: 2
+    min_interval: 0.2
+    timeout: 15
+    enabled: true
+
+  scihub:
+    base_url: "https://sci-hub.mobi"
+    rate_limit: 0.5
+    max_results_per_request: 1
+    max_retries: 2
+    min_interval: 2.0
+    timeout: 30
+    enabled: true
+
+# ---- Sci-Hub 镜像配置 ----
+scihub:
+  # 镜像列表（按优先级排序）
+  mirrors:
+    - "https://sci-hub.mobi"
+    - "https://www.sci-hub.shop"
+    - "https://www.sci-hub.ee"
+    - "https://www.sci-hub.vg"
+    - "https://www.sci-hub.mk"
+  # 注意: Sci-Hub 主要覆盖 2023 年前的文献
+  # 在某些地区/机构使用可能涉及版权问题，请自行了解相关政策
+  max_year: 2023
+  verify_ssl: true
+  mirror_check_interval: 300
+
+# ---- 抓取参数 ----
+crawler:
+  max_pdf_size_mb: 50
+  default_max_results: 200
+  default_download_delay: 3.0
+  parallel_workers: 4
+
+# ---- 输出目录 ----
+output:
+  base_dir: "./lit_results"
+  log_dir: "./logs"
+  download_dir: "./downloads"
+
+# ---- 日志 ----
+logging:
+  level: "INFO"
+  file: "./logs/crawler.log"
+
+# ---- 去重 ----
+dedup:
+  max_cache_size: 100000
+
+# ---- PDF 下载 ----
+download:
+  cascade_order:
+    - arxiv
+    - oa_direct
+    - s2_pdf
+    - unpaywall
+    - pmc
+    - core_download
+    - scihub
+    - landing_page
+  max_retries: 3
+  concurrent_downloads: 3
+
+# ---- 质量评分 ----
+quality:
+  min_score: 30.0
+  tier_1_ratio: 0.4
+  citation_weight: 0.3
+  recency_weight: 0.2
+  journal_weight: 0.5
+  oa_bonus: 10.0

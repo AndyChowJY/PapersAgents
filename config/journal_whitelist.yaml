@@ -1,0 +1,45 @@
+# 期刊白名单 / 质量分级配置（通用模板）
+# 使用说明：
+#   1. 将下面的示例期刊替换为你的研究领域的期刊
+#   2. 支持多个分级（tier_1, tier_2, tier_3, ...），名称可自定义
+#   3. 分级从上到下匹配，tier_1 优先级最高
+#   4. 期刊名匹配不区分大小写，支持部分匹配（如 "Nature" 会匹配 "Nature Communications"）
+#
+# 评分权重（可在 settings.yaml 中调整）：
+#   tier_1 基础分: 40 分
+#   tier_2 基础分: 25 分
+#   tier_3 基础分: 15 分
+#   other 基础分: 10 分
+
+# ---- 顶级期刊（影响因子高、公认顶刊）----
+tier_1:
+  - "Nature"
+  - "Science"
+  - "Cell"
+  - "Proceedings of the National Academy of Sciences"
+  - "Nature Communications"
+  - "Science Advances"
+  # 在此添加你的领域顶刊...
+
+# ---- 优秀期刊（领域内知名期刊）----
+tier_2:
+  - "eLife"
+  - "PLOS Biology"
+  - "EMBO Journal"
+  - "Current Biology"
+  # 在此添加你的领域优秀期刊...
+
+# ---- 良好期刊（可靠的同行评审期刊）----
+tier_3:
+  - "Scientific Reports"
+  - "PLOS ONE"
+  - "PeerJ"
+  - "Royal Society Open Science"
+  # 在此添加你的领域良好期刊...
+
+# ============================================================
+# 使用提示:
+#   - 可以删除所有示例期刊，替换为你的领域
+#   - 不需要所有三个分级 — 如果你只有顶级+其他，删掉 tier_2 和 tier_3 即可
+#   - 空列表不影响运行
+# ============================================================
